@@ -15,11 +15,13 @@ p{color:#b8c4d8;font-size:12px;margin-bottom:6px}
 input{width:100%;padding:9px;border-radius:10px;border:1px solid #0ff;background:#0a0a14;color:#fff;margin-bottom:8px;text-align:center;user-select:text}
 .b{background:#0ff;color:#000;padding:11px;font-weight:bold;border-radius:11px;margin-top:6px;font-size:14px}
 .b2{background:#1b1b2e;color:#fff;border:1px solid #353558;padding:8px;font-weight:bold;border-radius:10px;margin-top:5px;font-size:12px}
-.df,.sk,.md{background:#18182a;border:2px solid #2c2c48;padding:6px 3px;font-weight:bold;border-radius:9px;font-size:11px;margin-bottom:4px}
-.df.on,.sk.on,.md.on{border-color:#0ff;color:#0ff}
+.df,.sk,.md,.tb{background:#18182a;border:2px solid #2c2c48;padding:6px 3px;font-weight:bold;border-radius:9px;font-size:11px;margin-bottom:4px}
+.df.on,.sk.on,.md.on,.tb.on{border-color:#0ff;color:#0ff}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:5px 0}
 .skg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
+.dot{width:20px;height:20px;border-radius:5px;margin:0 auto 4px;box-shadow:0 0 6px rgba(255,255,255,.3)}
 .lr{display:flex;justify-content:space-between;background:#18182a;padding:6px 8px;border-radius:7px;margin-bottom:4px;font-size:11px}
+.lr.me{border:1px solid #0ff;color:#0ff;font-weight:bold}
 .onl{display:inline-block;border:1px solid #3f1;color:#3f1;padding:2px 10px;border-radius:20px;font-size:11px;margin-bottom:5px}
 </style>
 </head>
@@ -73,18 +75,24 @@ input{width:100%;padding:9px;border-radius:10px;border:1px solid #0ff;background
 </div></div>
 <div id="s6" class="scr"><div class="box">
   <h2>СКИНЫ</h2>
+  <p style="color:#fd0">Баланс: 🪙 <span id="sC">0</span></p>
   <div class="skg" id="skB"></div>
   <div class="b" onclick="go('s3')">Назад</div>
 </div></div>
 <div id="s7" class="scr"><div class="box">
-  <h2>ЛИДЕРЫ (RP)</h2>
+  <h2>ЛИДЕРЫ</h2>
+  <div class="tabs">
+    <div class="tb on" id="tb0" onclick="setTab(0)">⏱️ Время</div>
+    <div class="tb" id="tb1" onclick="setTab(1)">🪙 Монеты</div>
+  </div>
   <div id="ldB">...</div>
   <div class="b" onclick="go('s3')">Назад</div>
 </div></div>
 <script>
-var rk=1,df=0,rn=0;
+var rk=1,df=0,rn=0,lt=0;
 var cn=+localStorage.getItem('c')||0;
 var rp=+localStorage.getItem('r')||0;
+var bT=+localStorage.getItem('bt')||0;
 var cur=+localStorage.getItem('u')||0;
 var me=localStorage.getItem('m')||'';
 var lday=localStorage.getItem('d')||'';
@@ -103,6 +111,7 @@ try{
 function sv(){
   localStorage.setItem('c',cn);
   localStorage.setItem('r',rp);
+  localStorage.setItem('bt',bT);
   localStorage.setItem('u',cur);
   localStorage.setItem('m',me);
   localStorage.setItem('d',lday);
@@ -124,6 +133,7 @@ window.addEventListener('pagehide',function(){ping(1)});
   function uC(){
   document.getElementById('vC').textContent=cn;
   document.getElementById('mC').textContent=cn;
+  document.getElementById('sC').textContent=cn;
   document.getElementById('vR').textContent=rp;
   document.getElementById('pN').textContent=me;
 }
@@ -152,7 +162,7 @@ function setDiff(n){
 }
 function getBonus(){
   var t=new Date().toDateString();
-  if(lday!==t){lday=t;cn+=25;sv();uC();alert('+25 монет!')}
+  if(lday!==t){lday=t;cn+=25;sv();uC();syncTop(1);alert('+25 монет!')}
   else alert('Уже получено сегодня!');
 }
 function rstC(){if(confirm('Сбросить монеты?')){cn=0;sv();uC()}}
@@ -161,7 +171,9 @@ function openSkins(){go('s6');rS()}
 function rS(){
   document.getElementById('skB').innerHTML=sk.map(function(s,i){
     var lb=s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2];
-    return'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')">'+s[0]+'<br>'+lb+'</div>';
+    var bg=s[1]==='god'?'linear-gradient(45deg,#f05,#0ff,#fd0)':s[1];
+    return'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')">'+
+      '<div class="dot" style="background:'+bg+'"></div>'+s[0]+'<br>'+lb+'</div>';
   }).join('');
 }
 function by(i){
@@ -170,14 +182,30 @@ function by(i){
   else if(cn>=s[2]){cn-=s[2];s[3]=1;cur=i}
   sv();uC();rS();
 }
-function openTop(){
-  go('s7');
-  fetch(API).then(function(r){return r.json()}).then(function(d){
-    var a=(Array.isArray(d)?d:[]).sort(function(x,y){return(y.r||0)-(x.r||0)});
-    document.getElementById('ldB').innerHTML=a.slice(0,7).map(function(x,i){
-      return'<div class="lr"><span>'+(i+1)+'. '+x.n+'</span><span>'+(x.r||0)+' RP</span></div>';
+function setTab(t){
+  lt=t;
+  document.getElementById('tb0').className=t?'tb':'tb on';
+  document.getElementById('tb1').className=t?'tb on':'tb';
+  document.getElementById('ldB').textContent='...';
+  syncTop(0);
+}
+function openTop(){go('s7');setTab(lt)}
+function syncTop(save){
+  fetch(API).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]}).then(function(d){
+    var a=Array.isArray(d)?d:[];
+    if(save){
+      var f=a.find(function(x){return x.n===me});
+      if(f){f.t=Math.max(f.t||0,bT);f.c=Math.max(f.c||0,cn)}
+      else a.push({n:me,t:bT,c:cn});
+      fetch(API,{method:'POST',body:JSON.stringify(a)}).catch(function(){});
+    }
+    var u=(a.some(function(x){return x.n===me})?a:a.concat({n:me,t:bT,c:cn}));
+    u.sort(function(x,y){return lt?(y.c||0)-(x.c||0):(y.t||0)-(x.t||0)});
+    document.getElementById('ldB').innerHTML=u.slice(0,7).map(function(x,i){
+      var val=lt?'🪙 '+(x.c||0):'⏱️ '+(x.t||0)+'с';
+      return'<div class="lr '+(x.n===me?'me':'')+'"><span>'+(i+1)+'. '+x.n+'</span><span>'+val+'</span></div>';
     }).join('');
-  }).catch(function(){});
+  });
 }
 var cv=document.getElementById('c'),cx=cv.getContext('2d');
 var pl={x:150,y:500,w:34,h:34},en=[],it=[],sc=0,fr=0,sh=0,tm=0,hu=0;
@@ -238,17 +266,11 @@ function lp(){
       if(sh){sh=0;en.splice(i,1);continue}
       rn=0;
       var g=rk?Math.round(sc*[1,1.5,2][df]):0;
-      rp+=g;sv();uC();
+      rp+=g;if(tm>bT)bT=tm;sv();uC();
       document.getElementById('vF').textContent=sc;
       document.getElementById('eT').textContent=tm;
       document.getElementById('eR').textContent=rk?('+'+g+' RP'):'Обычный';
-      if(rk){
-        fetch(API).then(function(r){return r.json()}).then(function(d){
-          var a=Array.isArray(d)?d:[],f=a.find(function(x){return x.n===me});
-          if(f)f.r=Math.max(f.r||0,rp);else a.push({n:me,r:rp});
-          fetch(API,{method:'POST',body:JSON.stringify(a)});
-        }).catch(function(){});
-      }
+      syncTop(1);
       go('s5');return;
     }
     if(e.y>cv.height){
