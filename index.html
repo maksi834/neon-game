@@ -25,25 +25,28 @@ input{width:100%;padding:10px;border-radius:10px;border:1px solid #0ff;backgroun
 .lr.me{border:1px solid #0ff;color:#0ff;font-weight:bold}
 .tcard{display:flex;align-items:center;gap:10px;background:#18182a;border:1px solid #2e2e4a;border-radius:10px;padding:8px;margin-bottom:6px;text-align:left;font-size:12px;line-height:1.3}
 .tico{font-size:18px;min-width:26px;text-align:center}
+.onl{display:inline-block;background:rgba(50,255,20,.15);border:1px solid #3f1;color:#3f1;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
 </style>
 </head>
 <body>
 <div id="ui"><div>🏆 <span id="vS">0</span> <span id="bf"></span></div><div>⏱️ <span id="vT">0</span>с</div><div style="color:#fd0">🪙 <span id="vC">0</span></div></div>
 <canvas id="c"></canvas>
-<div id="s1" class="scr"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ 3.1</h2><p>Введи свой ник для онлайн-рейтинга:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
+<div id="s1" class="scr"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ 4.0</h2><p>Введи свой ник для онлайн-рейтинга:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
 <div id="s2" class="scr"><div class="box"><h2>КАК ИГРАТЬ</h2>
 <div class="tcard"><div class="tico">👆</div><div><b>Управление:</b> води пальцем в любом месте экрана влево и вправо.</div></div>
 <div class="tcard"><div class="tico">🟥</div><div><b>Опасность:</b> уклоняйся от красных и оранжевых рикошетящих блоков.</div></div>
 <div class="tcard"><div class="tico">🪙</div><div><b>Золото:</b> даёт +3 к счёту и +1 монету для покупки скинов.</div></div>
 <div class="tcard"><div class="tico">🔮</div><div><b>Сферы:</b> 🔵 Щит, 🟣 Магнит монет, 🟢 Замедление времени.</div></div>
 <div class="b" onclick="go('s3')">ПОНЯТНО, В МЕНЮ</div></div></div>
-<div id="s3" class="scr"><div class="box"><h2>NEON RUSH 3.1</h2><p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • Рекорд: <span id="vB">0</span></p><div class="df on" id="d0" onclick="sd(0)">Нормальный</div><div class="df" id="d1" onclick="sd(1)">Быстрый</div><div class="df" id="d2" onclick="sd(2)">Хардкор</div><div class="b" onclick="st()">▶ ИГРАТЬ</div><div class="b2" onclick="go('s7')">🌍 Онлайн-лидеры</div><div class="b2" onclick="go('s6')">🎨 Магазин скинов (15)</div><div class="b2" onclick="go('s4')">⚙️ Настройки и музыка</div></div></div>
-<div id="s4" class="scr"><div class="box"><h2>НАСТРОЙКИ</h2><div class="b2" id="tM" onclick="cm()">🎵 Музыка: ВКЛ</div><div class="b2" id="tS" onclick="cs()">🔊 Эффекты: ВКЛ</div><div class="b2" onclick="go('s1')">✏️ Сменить ник</div><div class="b2" onclick="go('s2')">📖 Обучение</div><div class="b" onclick="go('s3')">Назад</div></div></div>
+<div id="s3" class="scr"><div class="box"><h2>NEON RUSH 4.0</h2><div class="onl">🟢 Онлайн сейчас: <span id="oCnt">1</span></div><p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • Рекорд: <span id="vB">0</span></p><div class="df on" id="d0" onclick="sd(0)">Нормальный</div><div class="df" id="d1" onclick="sd(1)">Быстрый</div><div class="df" id="d2" onclick="sd(2)">Хардкор</div><div class="b" onclick="st()">▶ ИГРАТЬ</div><div class="b2" onclick="go('s7')">🌍 Онлайн-лидеры</div><div class="b2" onclick="go('s6')">🎨 Магазин скинов (15)</div><div class="b2" onclick="go('s4')">⚙️ Настройки и музыка</div></div></div>
+<div id="s4" class="scr"><div class="box"><h2 onclick="admTap()">НАСТРОЙКИ</h2><div class="b2" id="tM" onclick="cm()">🎵 Музыка: ВКЛ</div><div class="b2" id="tS" onclick="cs()">🔊 Эффекты: ВКЛ</div><div class="b2" onclick="go('s1')">✏️ Сменить ник</div><div class="b2" onclick="go('s2')">📖 Обучение</div><div class="b" onclick="go('s3')">Назад</div></div></div>
 <div id="s5" class="scr"><div class="box" style="border-color:#f05"><h2 style="color:#f05">КОНЕЦ ИГРЫ</h2><p>Счёт: <b><span id="vF">0</span></b> • Время: <b><span id="eT">0</span>с</b><br>Монеты: <b style="color:#fd0">🪙 <span id="eC">0</span></b> <span id="bns" style="color:#3f1"></span></p><div class="b" onclick="st()">↻ Ещё раз</div><div class="b2" onclick="go('s7')">🌍 Лидеры</div><div class="b2" onclick="go('s3')">В меню</div></div></div>
 <div id="s6" class="scr"><div class="box"><h2>СКИНЫ (15)</h2><p style="color:#fd0">Баланс: 🪙 <span id="sC">0</span></p><div class="skg" id="skB"></div><div class="b" onclick="go('s3')">Назад</div></div></div>
 <div id="s7" class="scr"><div class="box"><h2>ОНЛАЙН ЛИДЕРЫ</h2><div class="tabs"><div class="tb on" id="tb0" onclick="rL(0)">⏱️ Время</div><div class="tb" id="tb1" onclick="rL(1)">🪙 Монеты</div></div><div id="ldB">...</div><div class="b" onclick="go('s3')">Назад</div></div></div>
+<div id="s8" class="scr"><div class="box" style="border-color:#fd0"><h2 style="color:#fd0">👑 АДМИН-ПАНЕЛЬ</h2><p>Доступно только создателю игры</p><div class="b2" onclick="admCoin()">💰 +1000 монет</div><div class="b2" onclick="admSks()">🎨 Открыть все 15 скинов</div><div class="b2" id="tG" onclick="admGod()">🛡️ Бессмертие: ВЫКЛ</div><div class="b2" style="border-color:#f05;color:#f05" onclick="admClr()">🗑️ Очистить топ лидеров</div><div class="b" onclick="go('s3')">Закрыть</div></div></div>
 <script>
-var snd=1,mus=1,df=0,bs=0,bT=0,rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',mt=0,nt=0,API='https://kvdb.io';
+var snd=1,mus=1,df=0,bs=0,bT=0,rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',mt=0,nt=0,god=0,tap=0,uid=Math.random().toString(36).slice(2,9);
+var API='https://kvdb.io';
 var sk=[
 ['Неон','#0ff',0,1],['Лайм','#3f1',10,0],['Плазма','#f07',25,0],
 ['Изумруд','#0fa',45,0],['Рубин','#f24',70,0],['Золото','#fd0',100,0],
@@ -54,6 +57,13 @@ var sk=[
 function ld(){try{var d=JSON.parse(localStorage.getItem('nr_save'));if(d){me=d.m||'';cn=d.c||0;bs=d.b||0;bT=d.t||0;cur=d.u||0;if(d.k)d.k.forEach((v,i)=>{if(sk[i])sk[i][3]=v})}}catch(e){}}
 function sv(){try{localStorage.setItem('nr_save',JSON.stringify({m:me,c:cn,b:bs,t:bT,u:cur,k:sk.map(s=>s[3])}))}catch(e){}}
 ld();
+function ping(){fetch(ONL).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{var now=Date.now(),o={};for(var k in d)if(now-d[k]<60000)o[k]=d[k];o[uid]=now;document.getElementById('oCnt').textContent=Object.keys(o).length;fetch(ONL,{method:'POST',body:JSON.stringify(o)}).catch(()=>{})})}
+ping();setInterval(ping,25000);
+function admTap(){tap++;if(tap>=5){tap=0;var p=prompt('Введите секретный PIN-код создателя:');if(p==='7777')go('s8')}}
+function admCoin(){cn+=1000;sv();uC();bp(700,1400,.15)}
+function admSks(){sk.forEach(s=>s[3]=1);sv();bp(700,1400,.15);alert('Все 15 скинов открыты!')}
+function admGod(){god=god?0:1;document.getElementById('tG').textContent='🛡️ Бессмертие: '+(god?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
+function admClr(){if(confirm('Точно удалить всех из таблицы лидеров?')){fetch(API,{method:'POST',body:'[]'}).then(()=>alert('Таблица очищена!'))}}
 var cv=document.getElementById('c'),cx=cv.getContext('2d'),pl={x:150,y:500,w:34,h:34},en=[],it=[],pt=[],tr=[],sc=0,sp=3,fr=0,sh=0,mg=0,sl=0,tm=0;
 function initA(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
 function bp(f1,f2,d){if(!snd)return;try{if(navigator.vibrate)navigator.vibrate(15);initA();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f1,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+d);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
@@ -64,12 +74,12 @@ function sync(p){fetch(API).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{var
 function rS(){var bg={lava:'linear-gradient(45deg,red,#f80)',ice:'linear-gradient(45deg,#fff,#0cf)',tox:'linear-gradient(45deg,#3f1,#90f)',cosm:'linear-gradient(45deg,#208,#0ff,#d0f)',sun:'linear-gradient(45deg,#f05,#fd0)',cham:'linear-gradient(45deg,#0ff,#3f1,#d0f)',rain:'linear-gradient(90deg,red,#ff0,#0f0,#0ff,#d0f)',mat:'linear-gradient(180deg,#030,#0f0)',god:'radial-gradient(#fff,#0ff,#f05)'};document.getElementById('skB').innerHTML=sk.map((s,i)=>'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')"><div class="dot" style="background:'+(bg[s[1]]||s[1])+'"></div>'+s[0]+'<br>'+(s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2])+'</div>').join('')}
 function rL(t){lt=t;document.getElementById('tb0').className=t?'tb':'tb on';document.getElementById('tb1').className=t?'tb on':'tb';document.getElementById('ldB').textContent='...';sync(0)}
 function by(i){var s=sk[i];if(s[3]){cur=i;sv();bp(850,500,.06)}else if(cn>=s[2]){cn-=s[2];s[3]=1;cur=i;sv();uC();bp(600,1200,.15)}else bp(200,120,.15);rS()}
-function go(i){rn=0;document.getElementById('ui').style.display='none';['s1','s2','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display=s===i?'flex':'none');uC();if(i==='s1')document.getElementById('nm').value=me;if(i==='s6')rS();if(i==='s7')rL(lt);bp(800,400,.06)}
+function go(i){rn=0;tap=0;document.getElementById('ui').style.display='none';['s1','s2','s3','s4','s5','s6','s7','s8'].forEach(s=>document.getElementById(s).style.display=s===i?'flex':'none');uC();if(i==='s1')document.getElementById('nm').value=me;if(i==='s6')rS();if(i==='s7')rL(lt);bp(800,400,.06)}
 function sd(i){df=i;[0,1,2].forEach(n=>document.getElementById('d'+n).className=n===i?'df on':'df');bp(800,400,.06)}
 function cs(){snd=snd?0:1;document.getElementById('tS').textContent='🔊 Эффекты: '+(snd?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
 function cm(){mus=mus?0:1;document.getElementById('tM').textContent='🎵 Музыка: '+(mus?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
 function boom(x,y,c){for(var i=0;i<8;i++)pt.push({x:x,y:y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,l:15,c:c})}
-function st(){initA();startMus();cv.width=innerWidth;cv.height=innerHeight;['s1','s2','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById('ui').style.display='flex';pl.x=cv.width/2-17;pl.y=cv.height-165;en=[];it=[];pt=[];tr=[];sc=0;fr=0;sh=0;mg=0;sl=0;tm=0;nt=0;document.getElementById('vS').textContent=0;uC();rn=1;bp(800,400,.06);requestAnimationFrame(lp)}
+function st(){initA();startMus();cv.width=innerWidth;cv.height=innerHeight;['s1','s2','s3','s4','s5','s6','s7','s8'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById('ui').style.display='flex';pl.x=cv.width/2-17;pl.y=cv.height-165;en=[];it=[];pt=[];tr=[];sc=0;fr=0;sh=0;mg=0;sl=0;tm=0;nt=0;document.getElementById('vS').textContent=0;uC();rn=1;bp(800,400,.06);requestAnimationFrame(lp)}
 function mv(x){if(rn)pl.x=Math.max(0,Math.min(cv.width-pl.w,x-pl.w/2))}
 cv.ontouchmove=cv.ontouchstart=e=>{if(e.touches[0])mv(e.touches[0].clientX)};cv.onmousemove=e=>mv(e.clientX);
 function getCol(c){
@@ -90,7 +100,7 @@ function lp(){
 if(!rn)return;cx.clearRect(0,0,cv.width,cv.height);
 fr++;hu=(hu+2)%360;tm=Math.floor(fr/60);document.getElementById('vT').textContent=tm;
 if(mg>0)mg--;if(sl>0)sl--;
-document.getElementById('bf').textContent=(sh?'🛡️':'')+(mg?'🧲':'')+(sl?'⏳':'');
+document.getElementById('bf').textContent=(god?'👑':'')+(sh?'🛡️':'')+(mg?'🧲':'')+(sl?'⏳':'');
 var b=[2.8,3.8,5][df],r=[44,33,24][df];
 if(fr%Math.max(14,r-Math.floor(sc/3))===0){var z=Math.random()*30+24;en.push({x:Math.random()*(cv.width-z),y:-z,w:z,h:z,v:Math.random()<.35?(Math.random()-.5)*3:0})}
 if(fr%115===0){var rnd=Math.random(),tp=rnd<.65?'c':(rnd<.8?'s':(rnd<.92?'m':'t'));it.push({x:Math.random()*(cv.width-24)+12,y:-20,t:tp})}
@@ -99,7 +109,7 @@ var col=getCol(sk[cur][1]);
 tr.push({x:pl.x,y:pl.y});if(tr.length>5)tr.shift();
 tr.forEach((t,idx)=>{cx.globalAlpha=idx/22;cx.fillStyle=col;cx.fillRect(t.x,t.y,pl.w,pl.h)});cx.globalAlpha=1;
 cx.fillStyle=col;cx.fillRect(pl.x,pl.y,pl.w,pl.h);
-if(sh){cx.strokeStyle='#0ff';cx.lineWidth=3;cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10)}
+if(sh||god){cx.strokeStyle=god?'#fd0':'#0ff';cx.lineWidth=3;cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10)}
 if(mg){cx.strokeStyle='#d0f';cx.lineWidth=2;cx.strokeRect(pl.x-9,pl.y-9,pl.w+18,pl.h+18)}
 for(var p=pt.length-1;p>=0;p--){var q=pt[p];q.x+=q.vx;q.y+=q.vy;q.l--;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,4,4);if(q.l<=0)pt.splice(p,1)}
 for(var k=it.length-1;k>=0;k--){
@@ -120,7 +130,7 @@ for(var i=en.length-1;i>=0;i--){
 var e=en[i];e.y+=sp;e.x+=e.v;if(e.x<=0||e.x+e.w>=cv.width)e.v*=-1;
 cx.fillStyle=e.v?'#e51':'#e14';cx.fillRect(e.x,e.y,e.w,e.h);
 if(pl.x<e.x+e.w-4&&pl.x+pl.w-4>e.x&&pl.y<e.y+e.h-4&&pl.y+pl.h-4>e.y){
-if(sh){sh=0;boom(e.x+e.w/2,e.y+e.h/2,'#0dd');en.splice(i,1);bp(300,150,.2);continue}
+if(god||sh){if(!god)sh=0;boom(e.x+e.w/2,e.y+e.h/2,'#fd0');en.splice(i,1);bp(300,150,.2);continue}
 rn=0;bp(160,40,.35);var bn=0;
 if(sc>bs){bs=sc;bn=10;cn+=10}if(tm>bT)bT=tm;
 sv();uC();document.getElementById('vF').textContent=sc;document.getElementById('eT').textContent=tm;
