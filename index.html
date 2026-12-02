@@ -27,19 +27,21 @@ input{width:100%;padding:10px;border-radius:10px;border:1px solid #0ff;backgroun
 .rkbox{background:#18182a;border:1px solid #353558;border-radius:12px;padding:8px;margin-bottom:8px}
 .bar{width:100%;height:7px;background:#0a0a14;border-radius:6px;overflow:hidden;margin-top:5px}
 .fill{height:100%;background:linear-gradient(90deg,#0ff,#d0f);transition:.3s}
+.onl{display:inline-block;background:rgba(50,255,20,.12);border:1px solid #3f1;color:#3f1;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:7px}
 </style>
 </head>
 <body>
 <div id="ui"><div>🏆 <span id="vS">0</span> <span id="nmT" style="color:#0ff"></span> <span id="bf"></span></div><div>⏱️ <span id="vT">0</span>с</div><div style="color:#fd0">🪙 <span id="vC">0</span></div></div>
 <canvas id="c"></canvas>
-<div id="s1" class="scr" style="display:flex"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ 5.3</h2><p>Введи свой ник для онлайн-рейтинга:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
+<div id="s1" class="scr" style="display:flex"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ 5.5</h2><p>Введи свой ник для онлайн-рейтинга:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
 <div id="s2" class="scr"><div class="box"><h2>КАК ИГРАТЬ</h2>
 <div class="tcard"><span>👆</span><div><b>Управление:</b> води пальцем в любом месте влево и вправо.</div></div>
 <div class="tcard"><span>⚡</span><div><b>Близкий пролёт:</b> увернись впритирку от блока и получи +2 бонусных очка!</div></div>
 <div class="tcard"><span>🏆</span><div><b>Ранкед:</b> зарабатывай RP для лиги или тренируйся в Обычном режиме.</div></div>
 <div class="tcard"><span>🔮</span><div><b>Сферы:</b> 🔵 Щит, 🟣 Магнит монет, 🟢 Замедление времени.</div></div>
 <div class="b" onclick="go('s3')">В МЕНЮ</div></div></div>
-<div id="s3" class="scr"><div class="box"><h2>NEON RUSH 5.3</h2>
+<div id="s3" class="scr"><div class="box"><h2>NEON RUSH 5.5</h2>
+<div class="onl">🟢 Онлайн сейчас: <span id="oCnt">1</span></div>
 <div class="rkbox"><div style="font-size:13px;font-weight:bold" id="rkN">🥉 Бронза</div><div style="font-size:11px;color:#aaa" id="rkP">0 RP</div><div class="bar"><div class="fill" id="rkF" style="width:0%"></div></div></div>
 <p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • Рекорд: <span id="vB">0</span></p>
 <div class="tabs"><div class="md on" id="m1" onclick="sm(1)">🏆 Ранкед</div><div class="md" id="m0" onclick="sm(0)">🎮 Обычный</div></div>
@@ -57,7 +59,8 @@ input{width:100%;padding:10px;border-radius:10px;border:1px solid #0ff;backgroun
 <div id="s6" class="scr"><div class="box"><h2>СКИНЫ (24)</h2><p style="color:#fd0">Баланс: 🪙 <span id="sC">0</span></p><div class="skg" id="skB"></div><div class="b" onclick="go('s3')">Назад</div></div></div>
 <div id="s7" class="scr"><div class="box"><h2>ОНЛАЙН ЛИДЕРЫ</h2><div class="tabs"><div class="tb on" id="tb0" onclick="rL(0)">🏆 Ранкед (RP)</div><div class="tb" id="tb1" onclick="rL(1)">⏱️ Время</div></div><div id="ldB">...</div><div class="b" onclick="go('s3')">Назад</div></div></div>
 <script>
-var snd=1,mus=1,rkMode=1,df=0,bs=0,bT=0,rp=0,lday='',rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',mt=0,nt=0,API='https://kvdb.io';
+var snd=1,mus=1,rkMode=1,df=0,bs=0,bT=0,rp=0,lday='',rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',mt=0,nt=0,uid=Math.random().toString(36).slice(2,9);
+var API='https://kvdb.io';
 var rks=[[0,'🥉 Бронза','#c85'],[150,'🥈 Серебро','#cde'],[400,'🥇 Золото','#fd0'],[800,'💎 Платина','#0ff'],[1500,'🔮 Алмаз','#d0f'],[2600,'👑 Мастер','#f05'],[4500,'⚡ Элита','#3f1'],[7500,'🔥 Легенда','#f80'],[12000,'🌌 Бог Неона','#fff']];
 var sk=[
 ['Неон','#0ff',0,1],['Лайм','#3f1',10,0],['Плазма','#f07',20,0],
@@ -73,6 +76,10 @@ function getRk(v){var r=rks[0],nx=rks[1];for(var i=0;i<rks.length;i++)if(v>=rks[
 function ld(){try{var d=JSON.parse(localStorage.getItem('nr_save'));if(d){me=d.m||'';cn=d.c||0;bs=d.b||0;bT=d.t||0;rp=d.r||0;lday=d.d||'';cur=d.u||0;if(d.k)d.k.forEach(function(v,i){if(sk[i])sk[i][3]=v})}}catch(e){}}
 function sv(){try{localStorage.setItem('nr_save',JSON.stringify({m:me,c:cn,b:bs,t:bT,r:rp,d:lday,u:cur,k:sk.map(function(s){return s[3]})}))}catch(e){}}
 ld();
+function ping(off){fetch(ONL).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(d){var now=Date.now(),o={};for(var k in d)if(now-d[k]<14000)o[k]=d[k];if(off)delete o[uid];else o[uid]=now;var c=Math.max(off?0:1,Object.keys(o).length);if(!off)document.getElementById('oCnt').textContent=c;fetch(ONL,{method:'POST',body:JSON.stringify(o),keepalive:true}).catch(function(){})})}
+ping(0);setInterval(function(){if(!document.hidden)ping(0)},6000);
+document.addEventListener('visibilitychange',function(){ping(document.hidden?1:0)});
+window.addEventListener('pagehide',function(){ping(1)});window.addEventListener('beforeunload',function(){ping(1)});
 var cv=document.getElementById('c'),cx=cv.getContext('2d'),pl={x:150,y:500,w:34,h:34},en=[],it=[],pt=[],tr=[],sc=0,sp=3,fr=0,sh=0,mg=0,sl=0,tm=0,nmF=0;
 function initA(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
 function bp(f1,f2,d){if(!snd)return;try{if(navigator.vibrate)navigator.vibrate(15);initA();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f1,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+d);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
