@@ -24,44 +24,240 @@ input{width:100%;padding:9px;border-radius:10px;border:1px solid #0ff;background
 </style>
 </head>
 <body>
-<div id="ui"><div>🏆 <span id="vS">0</span> <span id="bf"></span></div><div>⏱️ <span id="vT">0</span>с</div><div style="color:#fd0">🪙 <span id="vC">0</span></div></div>
+<div id="ui">
+  <div>🏆 <span id="vS">0</span> <span id="bf"></span></div>
+  <div>⏱️ <span id="vT">0</span>с</div>
+  <div style="color:#fd0">🪙 <span id="vC">0</span></div>
+</div>
 <canvas id="c"></canvas>
-<div id="s1" class="scr" style="display:flex"><div class="box"><h2>NEON RUSH</h2><p>Ник:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" id="btnNext">ПРОДОЛЖИТЬ</div></div></div>
-<div id="s3" class="scr"><div class="box"><h2>NEON RUSH</h2><div class="onl">🟢 Онлайн: <span id="oCnt">1</span></div><p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • 🏆 <span id="vR">0</span> RP</p><div class="tabs"><div class="md on" id="m1">🏆 Ранкед</div><div class="md" id="m0">🎮 Обычный</div></div><div class="df on" id="d0">Нормальный</div><div class="df" id="d1">Быстрый</div><div class="df" id="d2">Хардкор</div><div class="b" id="btnPlay">▶ ИГРАТЬ</div><div class="tabs"><div class="b2" id="btnBon">🎁 +25🪙</div><div class="b2" id="btnTop">🌍 Лидеры</div></div><div class="tabs"><div class="b2" id="btnSkin">🎨 Скины</div><div class="b2" id="btnSet">⚙️ Сброс</div></div></div></div>
-<div id="s4" class="scr"><div class="box"><h2>СБРОС ПРОГРЕССА</h2><div class="b2" style="color:#fd0" id="rstC">🪙 Сбросить монеты</div><div class="b2" style="color:#0ff" id="rstR">🏆 Сбросить RP</div><div class="b2" id="btnNick">✏️ Сменить ник</div><div class="b" id="back4">Назад</div></div></div>
-<div id="s5" class="scr"><div class="box" style="border-color:#f05"><h2 style="color:#f05">КОНЕЦ ИГРЫ</h2><p>Счёт: <b><span id="vF">0</span></b> • Время: <b><span id="eT">0</span>с</b><br>Рейтинг: <b style="color:#0ff" id="eR">+0 RP</b></p><div class="b" id="btnRe">↻ ЕЩЁ РАЗ</div><div class="b2" id="back5">В меню</div></div></div>
-<div id="s6" class="scr"><div class="box"><h2>СКИНЫ</h2><div class="skg" id="skB"></div><div class="b" id="back6">Назад</div></div></div>
-<div id="s7" class="scr"><div class="box"><h2>ЛИДЕРЫ (RP)</h2><div id="ldB">...</div><div class="b" id="back7">Назад</div></div></div>
+<div id="s1" class="scr" style="display:flex"><div class="box">
+  <h2>NEON RUSH</h2>
+  <p>Ник:</p>
+  <input id="nm" maxlength="12" placeholder="Твой ник">
+  <div class="b" onclick="nextScr()">ПРОДОЛЖИТЬ</div>
+</div></div>
+<div id="s3" class="scr"><div class="box">
+  <h2>NEON RUSH</h2>
+  <div class="onl">🟢 Онлайн: <span id="oCnt">1</span></div>
+  <p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • 🏆 <span id="vR">0</span> RP</p>
+  <div class="tabs">
+    <div class="md on" id="m1" onclick="setMode(1)">🏆 Ранкед</div>
+    <div class="md" id="m0" onclick="setMode(0)">🎮 Обычный</div>
+  </div>
+  <div class="df on" id="d0" onclick="setDiff(0)">Нормальный</div>
+  <div class="df" id="d1" onclick="setDiff(1)">Быстрый</div>
+  <div class="df" id="d2" onclick="setDiff(2)">Хардкор</div>
+  <div class="b" onclick="startGame()">▶ ИГРАТЬ</div>
+  <div class="tabs">
+    <div class="b2" onclick="getBonus()">🎁 +25🪙</div>
+    <div class="b2" onclick="openTop()">🌍 Лидеры</div>
+  </div>
+  <div class="tabs">
+    <div class="b2" onclick="openSkins()">🎨 Скины</div>
+    <div class="b2" onclick="go('s4')">⚙️ Сброс</div>
+  </div>
+</div></div>
+<div id="s4" class="scr"><div class="box">
+  <h2>СБРОС ПРОГРЕССА</h2>
+  <div class="b2" style="color:#fd0" onclick="rstC()">🪙 Сбросить монеты</div>
+  <div class="b2" style="color:#0ff" onclick="rstR()">🏆 Сбросить RP</div>
+  <div class="b2" onclick="go('s1')">✏️ Сменить ник</div>
+  <div class="b" onclick="go('s3')">Назад</div>
+</div></div>
+<div id="s5" class="scr"><div class="box" style="border-color:#f05">
+  <h2 style="color:#f05">КОНЕЦ ИГРЫ</h2>
+  <p>Счёт: <b><span id="vF">0</span></b> • Время: <b><span id="eT">0</span>с</b><br>
+  Рейтинг: <b style="color:#0ff" id="eR">+0 RP</b></p>
+  <div class="b" onclick="startGame()">↻ ЕЩЁ РАЗ</div>
+  <div class="b2" onclick="go('s3')">В меню</div>
+</div></div>
+<div id="s6" class="scr"><div class="box">
+  <h2>СКИНЫ</h2>
+  <div class="skg" id="skB"></div>
+  <div class="b" onclick="go('s3')">Назад</div>
+</div></div>
+<div id="s7" class="scr"><div class="box">
+  <h2>ЛИДЕРЫ (RP)</h2>
+  <div id="ldB">...</div>
+  <div class="b" onclick="go('s3')">Назад</div>
+</div></div>
 <script>
-var rk=1,df=0,rn=0,cn=+localStorage.getItem('c')||0,rp=+localStorage.getItem('r')||0,cur=+localStorage.getItem('u')||0,me=localStorage.getItem('m')||'',lday=localStorage.getItem('d')||'';
-var idMe='u'+Math.random().toString(36).slice(2,8),API='https://kvdb.io';
-var sk=[['Неон','#0ff',0,1],['Лайм','#3f1',15,0],['Плазма','#f07',30,0],['Золото','#fd0',60,0],['Рубин','#f24',100,0],['Ультра','#90f',150,0],['Мята','#0fa',220,0],['Коралл','#f63',300,0],['Бог','god',500,0]];
-try{var ks=JSON.parse(localStorage.getItem('ks'));if(ks)ks.forEach((v,i)=>{if(sk[i])sk[i][3]=v})}catch(e){}
-function sv(){localStorage.setItem('c',cn);localStorage.setItem('r',rp);localStorage.setItem('u',cur);localStorage.setItem('m',me);localStorage.setItem('d',lday);localStorage.setItem('ks',JSON.stringify(sk.map(s=>s[3])))}
-function ping(off){fetch(ONL).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{var now=Date.now(),o={};for(var k in d)if(now-d[k]<14000)o[k]=d[k];if(off)delete o[idMe];else o[idMe]=now;if(!off)document.getElementById('oCnt').textContent=Math.max(1,Object.keys(o).length);fetch(ONL,{method:'POST',body:JSON.stringify(o),keepalive:true}).catch(()=>{})})}
-ping(0);setInterval(()=>{if(!document.hidden)ping(0)},6000);document.addEventListener('visibilitychange',()=>ping(document.hidden?1:0));window.addEventListener('pagehide',()=>ping(1));
-function uC(){document.getElementById('vC').textContent=cn;document.getElementById('mC').textContent=cn;document.getElementById('vR').textContent=rp;document.getElementById('pN').textContent=me}
-function go(i){rn=0;document.getElementById('ui').style.display='none';['s1','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display=s===i?'flex':'none');uC()}
-document.getElementById('btnNext').onclick=function(){me=document.getElementById('nm').value.trim()||'Игрок';sv();go('s3')};
-document.getElementById('m1').onclick=function(){rk=1;this.className='md on';document.getElementById('m0').className='md'};
-document.getElementById('m0').onclick=function(){rk=0;this.className='md on';document.getElementById('m1').className='md'};
-[0,1,2].forEach(n=>document.getElementById('d'+n).onclick=function(){df=n;[0,1,2].forEach(x=>document.getElementById('d'+x).className=x===n?'df on':'df')});
-document.getElementById('btnBon').onclick=function(){var t=new Date().toDateString();if(lday!==t){lday=t;cn+=25;sv();uC();alert('+25 монет!')}else alert('Уже получено сегодня!')};
-document.getElementById('btnSet').onclick=()=>go('s4');
-document.getElementById('rstC').onclick=function(){if(confirm('Сбросить монеты?')){cn=0;sv();uC()}};
-document.getElementById('rstR').onclick=function(){if(confirm('Сбросить RP?')){rp=0;sv();uC()}};
-document.getElementById('btnNick').onclick=()=>go('s1');
-['back4','back5','back6','back7'].forEach(b=>document.getElementById(b).onclick=()=>go('s3'));
-document.getElementById('btnSkin').onclick=function(){go('s6');rS()};
-function rS(){document.getElementById('skB').innerHTML=sk.map((s,i)=>'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')">'+s[0]+'<br>'+(s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2])+'</div>').join('')}
-function by(i){var s=sk[i];if(s[3])cur=i;else if(cn>=s[2]){cn-=s[2];s[3]=1;cur=i}sv();uC();rS()}
-document.getElementById('btnTop').onclick=function(){go('s7');fetch(API).then(r=>r.json()).then(d=>{var a=(Array.isArray(d)?d:[]).sort((x,y)=>(y.r||0)-(x.r||0));document.getElementById('ldB').innerHTML=a.slice(0,7).map((x,i)=>'<div class="lr"><span>'+(i+1)+'. '+x.n+'</span><span>'+(x.r||0)+' RP</span></div>').join('')}).catch(()=>{})};
-var cv=document.getElementById('c'),cx=cv.getContext('2d'),pl={x:150,y:500,w:34,h:34},en=[],it=[],sc=0,fr=0,sh=0,tm=0,hu=0;
-function st(){cv.width=innerWidth;cv.height=innerHeight;['s1','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById('ui').style.display='flex';pl.x=cv.width/2-17;pl.y=cv.height-150;en=[];it=[];sc=0;fr=0;sh=0;tm=0;document.getElementById('vS').textContent=0;uC();rn=1;requestAnimationFrame(lp)}
-document.getElementById('btnPlay').onclick=st;document.getElementById('btnRe').onclick=st;
+var rk=1,df=0,rn=0;
+var cn=+localStorage.getItem('c')||0;
+var rp=+localStorage.getItem('r')||0;
+var cur=+localStorage.getItem('u')||0;
+var me=localStorage.getItem('m')||'';
+var lday=localStorage.getItem('d')||'';
+var idMe='u'+Math.random().toString(36).slice(2,8);
+var API='https://kvdb.io';
+var ONL='https://kvdb.io';
+var sk=[
+  ['Неон','#0ff',0,1],['Лайм','#3f1',15,0],['Плазма','#f07',30,0],
+  ['Золото','#fd0',60,0],['Рубин','#f24',100,0],['Ультра','#90f',150,0],
+  ['Мята','#0fa',220,0],['Коралл','#f63',300,0],['Бог','god',500,0]
+];
+try{
+  var ks=JSON.parse(localStorage.getItem('ks'));
+  if(ks)ks.forEach(function(v,i){if(sk[i])sk[i][3]=v});
+}catch(e){}
+function sv(){
+  localStorage.setItem('c',cn);
+  localStorage.setItem('r',rp);
+  localStorage.setItem('u',cur);
+  localStorage.setItem('m',me);
+  localStorage.setItem('d',lday);
+  localStorage.setItem('ks',JSON.stringify(sk.map(function(s){return s[3]})));
+}
+function ping(off){
+  fetch(ONL).then(function(r){return r.ok?r.json():{}}).catch(function(){return{}}).then(function(d){
+    var now=Date.now(),o={};
+    for(var k in d)if(now-d[k]<14000)o[k]=d[k];
+    if(off)delete o[idMe];else o[idMe]=now;
+    if(!off)document.getElementById('oCnt').textContent=Math.max(1,Object.keys(o).length);
+    fetch(ONL,{method:'POST',body:JSON.stringify(o),keepalive:true}).catch(function(){});
+  });
+}
+ping(0);
+setInterval(function(){if(!document.hidden)ping(0)},6000);
+document.addEventListener('visibilitychange',function(){ping(document.hidden?1:0)});
+window.addEventListener('pagehide',function(){ping(1)});
+  function uC(){
+  document.getElementById('vC').textContent=cn;
+  document.getElementById('mC').textContent=cn;
+  document.getElementById('vR').textContent=rp;
+  document.getElementById('pN').textContent=me;
+}
+function go(i){
+  rn=0;
+  document.getElementById('ui').style.display='none';
+  ['s1','s3','s4','s5','s6','s7'].forEach(function(s){
+    document.getElementById(s).style.display=s===i?'flex':'none';
+  });
+  uC();
+}
+function nextScr(){
+  me=document.getElementById('nm').value.trim()||'Игрок';
+  sv();go('s3');
+}
+function setMode(m){
+  rk=m;
+  document.getElementById('m1').className=m?'md on':'md';
+  document.getElementById('m0').className=m?'md':'md on';
+}
+function setDiff(n){
+  df=n;
+  [0,1,2].forEach(function(x){
+    document.getElementById('d'+x).className=x===n?'df on':'df';
+  });
+}
+function getBonus(){
+  var t=new Date().toDateString();
+  if(lday!==t){lday=t;cn+=25;sv();uC();alert('+25 монет!')}
+  else alert('Уже получено сегодня!');
+}
+function rstC(){if(confirm('Сбросить монеты?')){cn=0;sv();uC()}}
+function rstR(){if(confirm('Сбросить RP?')){rp=0;sv();uC()}}
+function openSkins(){go('s6');rS()}
+function rS(){
+  document.getElementById('skB').innerHTML=sk.map(function(s,i){
+    var lb=s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2];
+    return'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')">'+s[0]+'<br>'+lb+'</div>';
+  }).join('');
+}
+function by(i){
+  var s=sk[i];
+  if(s[3])cur=i;
+  else if(cn>=s[2]){cn-=s[2];s[3]=1;cur=i}
+  sv();uC();rS();
+}
+function openTop(){
+  go('s7');
+  fetch(API).then(function(r){return r.json()}).then(function(d){
+    var a=(Array.isArray(d)?d:[]).sort(function(x,y){return(y.r||0)-(x.r||0)});
+    document.getElementById('ldB').innerHTML=a.slice(0,7).map(function(x,i){
+      return'<div class="lr"><span>'+(i+1)+'. '+x.n+'</span><span>'+(x.r||0)+' RP</span></div>';
+    }).join('');
+  }).catch(function(){});
+}
+var cv=document.getElementById('c'),cx=cv.getContext('2d');
+var pl={x:150,y:500,w:34,h:34},en=[],it=[],sc=0,fr=0,sh=0,tm=0,hu=0;
+function startGame(){
+  cv.width=innerWidth;cv.height=innerHeight;
+  ['s1','s3','s4','s5','s6','s7'].forEach(function(s){
+    document.getElementById(s).style.display='none';
+  });
+  document.getElementById('ui').style.display='flex';
+  pl.x=cv.width/2-17;pl.y=cv.height-150;
+  en=[];it=[];sc=0;fr=0;sh=0;tm=0;
+  document.getElementById('vS').textContent=0;
+  uC();rn=1;requestAnimationFrame(lp);
+}
 function mv(x){if(rn)pl.x=Math.max(0,Math.min(cv.width-pl.w,x-pl.w/2))}
-cv.ontouchmove=cv.ontouchstart=e=>{if(e.touches[0])mv(e.touches[0].clientX)};cv.onmousemove=e=>mv(e.clientX);
-function lp(){if(!rn)return;cx.clearRect(0,0,cv.width,cv.height);fr++;hu=(hu+3)%360;tm=Math.floor(fr/60);document.getElementById('vT').textContent=tm;document.getElementById('bf').textContent=sh?'🛡️':'';var sp=[3,4.2,5.5][df]+sc*.04,rt=[42,30,22][df];if(fr%Math.max(12,rt-Math.floor(sc/3))===0){var z=Math.random()*28+24;en.push({x:Math.random()*(cv.width-z),y:-z,w:z,h:z,v:Math.random()<.35?(Math.random()-.5)*3:0,nm:0})}if(fr%110===0)it.push({x:Math.random()*(cv.width-24)+12,y:-20,s:Math.random()<.25});cx.fillStyle=sk[cur][1]==='god'?'hsl('+hu+',90%,60%)':sk[cur][1];cx.fillRect(pl.x,pl.y,pl.w,pl.h);if(sh){cx.strokeStyle='#0ff';cx.lineWidth=3;cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10)}for(var k=it.length-1;k>=0;k--){var o=it[k];o.y+=sp*.85;cx.beginPath();cx.arc(o.x,o.y,11,0,6.28);cx.fillStyle=o.s?'#0dd':'#fd0';cx.fill();if(pl.x<o.x+11&&pl.x+pl.w>o.x-11&&pl.y<o.y+11&&pl.y+pl.h>o.y-11){if(o.s)sh=1;else{sc+=3;cn++;sv();document.getElementById('vS').textContent=sc;uC()}it.splice(k,1);continue}if(o.y>cv.height+20)it.splice(k,1)}for(var i=en.length-1;i>=0;i--){var e=en[i];e.y+=sp;e.x+=e.v;if(e.x<=0||e.x+e.w>=cv.width)e.v*=-1;cx.fillStyle=e.v?'#f60':'#f14';cx.fillRect(e.x,e.y,e.w,e.h);if(!e.nm&&pl.x<e.x+e.w+16&&pl.x+pl.w>e.x-16&&pl.y<e.y+e.h+16&&pl.y+pl.h>e.y-16){e.nm=1;sc+=2;document.getElementById('vS').textContent=sc}if(pl.x<e.x+e.w-4&&pl.x+pl.w-4>e.x&&pl.y<e.y+e.h-4&&pl.y+pl.h-4>e.y){if(sh){sh=0;en.splice(i,1);continue}rn=0;var g=rk?Math.round(sc*[1,1.5,2][df]):0;rp+=g;sv();uC();document.getElementById('vF').textContent=sc;document.getElementById('eT').textContent=tm;document.getElementById('eR').textContent=rk?('+'+g+' RP'):'Обычный';if(rk)fetch(API).then(r=>r.json()).then(d=>{var a=Array.isArray(d)?d:[],f=a.find(x=>x.n===me);if(f)f.r=Math.max(f.r||0,rp);else a.push({n:me,r:rp});fetch(API,{method:'POST',body:JSON.stringify(a)})}).catch(()=>{});go('s5');return}if(e.y>cv.height){en.splice(i,1);sc++;document.getElementById('vS').textContent=sc}}requestAnimationFrame(lp)}
+cv.ontouchmove=cv.ontouchstart=function(e){if(e.touches[0])mv(e.touches[0].clientX)};
+cv.onmousemove=function(e){mv(e.clientX)};
+function lp(){
+  if(!rn)return;
+  cx.clearRect(0,0,cv.width,cv.height);
+  fr++;hu=(hu+3)%360;tm=Math.floor(fr/60);
+  document.getElementById('vT').textContent=tm;
+  document.getElementById('bf').textContent=sh?'🛡️':'';
+  var sp=[3,4.2,5.5][df]+sc*.04,rt=[42,30,22][df];
+  if(fr%Math.max(12,rt-Math.floor(sc/3))===0){
+    var z=Math.random()*28+24;
+    en.push({x:Math.random()*(cv.width-z),y:-z,w:z,h:z,v:Math.random()<.35?(Math.random()-.5)*3:0,nm:0});
+  }
+  if(fr%110===0){
+    it.push({x:Math.random()*(cv.width-24)+12,y:-20,s:Math.random()<.25});
+  }
+  cx.fillStyle=sk[cur][1]==='god'?'hsl('+hu+',90%,60%)':sk[cur][1];
+  cx.fillRect(pl.x,pl.y,pl.w,pl.h);
+  if(sh){
+    cx.strokeStyle='#0ff';cx.lineWidth=3;
+    cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10);
+  }
+  for(var k=it.length-1;k>=0;k--){
+    var o=it[k];o.y+=sp*.85;
+    cx.beginPath();cx.arc(o.x,o.y,11,0,6.28);
+    cx.fillStyle=o.s?'#0dd':'#fd0';cx.fill();
+    if(pl.x<o.x+11&&pl.x+pl.w>o.x-11&&pl.y<o.y+11&&pl.y+pl.h>o.y-11){
+      if(o.s)sh=1;
+      else{sc+=3;cn++;sv();document.getElementById('vS').textContent=sc;uC()}
+      it.splice(k,1);continue;
+    }
+    if(o.y>cv.height+20)it.splice(k,1);
+  }
+  for(var i=en.length-1;i>=0;i--){
+    var e=en[i];e.y+=sp;e.x+=e.v;
+    if(e.x<=0||e.x+e.w>=cv.width)e.v*=-1;
+    cx.fillStyle=e.v?'#f60':'#f14';
+    cx.fillRect(e.x,e.y,e.w,e.h);
+    if(!e.nm&&pl.x<e.x+e.w+16&&pl.x+pl.w>e.x-16&&pl.y<e.y+e.h+16&&pl.y+pl.h>e.y-16){
+      e.nm=1;sc+=2;document.getElementById('vS').textContent=sc;
+    }
+    if(pl.x<e.x+e.w-4&&pl.x+pl.w-4>e.x&&pl.y<e.y+e.h-4&&pl.y+pl.h-4>e.y){
+      if(sh){sh=0;en.splice(i,1);continue}
+      rn=0;
+      var g=rk?Math.round(sc*[1,1.5,2][df]):0;
+      rp+=g;sv();uC();
+      document.getElementById('vF').textContent=sc;
+      document.getElementById('eT').textContent=tm;
+      document.getElementById('eR').textContent=rk?('+'+g+' RP'):'Обычный';
+      if(rk){
+        fetch(API).then(function(r){return r.json()}).then(function(d){
+          var a=Array.isArray(d)?d:[],f=a.find(function(x){return x.n===me});
+          if(f)f.r=Math.max(f.r||0,rp);else a.push({n:me,r:rp});
+          fetch(API,{method:'POST',body:JSON.stringify(a)});
+        }).catch(function(){});
+      }
+      go('s5');return;
+    }
+    if(e.y>cv.height){
+      en.splice(i,1);sc++;
+      document.getElementById('vS').textContent=sc;
+    }
+  }
+  requestAnimationFrame(lp);
+}
 if(me)go('s3');
 </script>
 </body>
