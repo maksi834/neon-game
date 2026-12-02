@@ -5,77 +5,130 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;user-select:none}
-body{background:#0d0d12;color:#fff;font-family:sans-serif;overflow:hidden}
-canvas{display:block;width:100vw;height:100vh;background:#12121c}
-#ui{position:fixed;top:12px;left:12px;right:12px;display:none;justify-content:space-between;font-size:14px;font-weight:bold}
-.scr{position:fixed;inset:0;background:rgba(13,13,18,.95);display:none;flex-direction:column;justify-content:center;align-items:center;padding:12px}
-.box{background:#181824;border:2px solid #0ff;border-radius:14px;padding:14px;width:100%;max-width:295px;text-align:center}
-h2{color:#0ff;margin-bottom:6px;font-size:18px}
-p{color:#ccc;font-size:13px;margin-bottom:8px}
-input{width:100%;padding:8px;border-radius:8px;border:1px solid #0ff;background:#12121c;color:#fff;margin-bottom:8px;text-align:center;user-select:text}
-.b{background:#0ff;color:#000;padding:10px;font-weight:bold;border-radius:8px;margin-top:6px;font-size:14px}
-.b2{background:#223;color:#fff;border:1px solid #446;padding:8px;font-weight:bold;border-radius:8px;margin-top:5px;font-size:13px}
-.df,.sk,.tb{background:#1e1e2e;border:2px solid #335;padding:7px;font-weight:bold;border-radius:8px;font-size:12px}
-.df{margin-bottom:4px}
-.df.on,.sk.on,.tb.on{border-color:#0ff;color:#0ff}
-.skg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin:6px 0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
-.dot{width:18px;height:18px;border-radius:4px;margin:0 auto 3px}
-.lr{display:flex;justify-content:space-between;background:#1e1e2e;padding:6px 8px;border-radius:6px;margin-bottom:4px;font-size:12px}
+body{background:#07070c;color:#fff;font-family:'Segoe UI',sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh;background:radial-gradient(circle at 50% 30%,#141428,#07070c)}
+#ui{position:fixed;top:14px;left:14px;right:14px;display:none;justify-content:space-between;align-items:center;background:rgba(15,15,28,.75);border:1px solid rgba(0,255,255,.3);backdrop-filter:blur(6px);padding:8px 14px;border-radius:14px;font-size:14px;font-weight:bold}
+.scr{position:fixed;inset:0;background:rgba(7,7,12,.92);backdrop-filter:blur(8px);display:none;flex-direction:column;justify-content:center;align-items:center;padding:14px}
+.box{background:linear-gradient(180deg,#161628,#0e0e1a);border:2px solid #0ff;border-radius:20px;padding:18px;width:100%;max-width:315px;text-align:center;box-shadow:0 0 28px rgba(0,255,255,.25)}
+h2{color:#0ff;margin-bottom:8px;font-size:19px;letter-spacing:1.2px;text-transform:uppercase;text-shadow:0 0 10px rgba(0,255,255,.5)}
+p{color:#b8c4d8;font-size:13px;margin-bottom:10px}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid #0ff;background:#0a0a14;color:#fff;margin-bottom:10px;text-align:center;font-size:15px;user-select:text}
+.b{background:linear-gradient(90deg,#0ff,#0099ff);color:#000;padding:12px;font-weight:900;border-radius:12px;margin-top:8px;font-size:14px;letter-spacing:.5px;box-shadow:0 4px 15px rgba(0,255,255,.35)}
+.b2{background:#1b1b2e;color:#fff;border:1px solid #353558;padding:10px;font-weight:bold;border-radius:11px;margin-top:6px;font-size:13px}
+.df,.sk,.tb{background:#18182a;border:2px solid #2c2c48;padding:8px 4px;font-weight:bold;border-radius:10px;font-size:11px}
+.df{margin-bottom:5px;font-size:13px}
+.df.on,.sk.on,.tb.on{border-color:#0ff;color:#0ff;background:rgba(0,255,255,.1);box-shadow:0 0 10px rgba(0,255,255,.25)}
+.skg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:8px 0;max-height:240px;overflow-y:auto}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.dot{width:22px;height:22px;border-radius:6px;margin:0 auto 4px}
+.lr{display:flex;justify-content:space-between;background:#18182a;padding:8px 10px;border-radius:8px;margin-bottom:5px;font-size:12px}
 .lr.me{border:1px solid #0ff;color:#0ff;font-weight:bold}
+.tcard{display:flex;align-items:center;gap:10px;background:#18182a;border:1px solid #2e2e4a;border-radius:10px;padding:8px;margin-bottom:6px;text-align:left;font-size:12px;line-height:1.3}
+.tico{font-size:18px;min-width:26px;text-align:center}
 </style>
 </head>
 <body>
-<div id="ui"><div>Счёт: <span id="vS">0</span> <span id="sh" style="display:none">🛡️</span></div><div>⏱️ <span id="vT">0</span>с</div><div style="color:#fd0">🪙 <span id="vC">0</span></div></div>
+<div id="ui"><div>🏆 <span id="vS">0</span> <span id="bf"></span></div><div>⏱️ <span id="vT">0</span>с</div><div style="color:#fd0">🪙 <span id="vC">0</span></div></div>
 <canvas id="c"></canvas>
-<div id="s1" class="scr"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ</h2><p>Ник для онлайн-лидеров:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
-<div id="s2" class="scr"><div class="box"><h2>ОБУЧЕНИЕ</h2><p style="text-align:left">1. Води пальцем влево/вправо.<br>2. Монета 🪙 = +3 очка и +1 монета.<br>3. Синий шар = щит от удара.</p><div class="b" onclick="go('s3')">В МЕНЮ</div></div></div>
-<div id="s3" class="scr"><div class="box"><h2>МЕНЮ</h2><p style="color:#fd0">👤 <span id="pN"></span> | 🪙 <span id="mC">0</span> | Рекорд: <span id="vB">0</span></p><div class="df on" id="d0" onclick="sd(0)">Нормальный</div><div class="df" id="d1" onclick="sd(1)">Быстрый</div><div class="df" id="d2" onclick="sd(2)">Хардкор</div><div class="b" onclick="st()">ИГРАТЬ</div><div class="b2" onclick="go('s7')">🌍 Онлайн-лидеры</div><div class="b2" onclick="go('s6')">🎨 Скины (9)</div><div class="b2" onclick="go('s4')">⚙️ Настройки</div></div></div>
-<div id="s4" class="scr"><div class="box"><h2>НАСТРОЙКИ</h2><div class="b2" id="tS" onclick="cs()">Звук: ВКЛ</div><div class="b2" onclick="go('s1')">✏️ Сменить ник</div><div class="b2" onclick="go('s2')">📖 Обучение</div><div class="b" onclick="go('s3')">Назад</div></div></div>
-<div id="s5" class="scr"><div class="box" style="border-color:#f05"><h2 style="color:#f05">КОНЕЦ ИГРЫ</h2><p>Счёт: <span id="vF">0</span> | ⏱️ <span id="eT">0</span>с | 🪙 <span id="eC">0</span></p><div class="b" onclick="st()">Ещё раз</div><div class="b2" onclick="go('s7')">🌍 Лидеры</div><div class="b2" onclick="go('s3')">В меню</div></div></div>
-<div id="s6" class="scr"><div class="box"><h2>СКИНЫ</h2><p style="color:#fd0">Баланс: 🪙 <span id="sC">0</span></p><div class="skg" id="skB"></div><div class="b" onclick="go('s3')">Назад</div></div></div>
-<div id="s7" class="scr"><div class="box"><h2>ЛИДЕРЫ</h2><div class="tabs"><div class="tb on" id="tb0" onclick="rL(0)">⏱️ Время</div><div class="tb" id="tb1" onclick="rL(1)">🪙 Монеты</div></div><div id="ldB">...</div><div class="b" onclick="go('s3')">Назад</div></div></div>
-  <script>
-var snd=1,df=0,bs=0,bT=0,rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',API='https://kvdb.io';
-var sk=[['Неон','#0ff',0,1],['Лайм','#3f1',15,0],['Плазма','#f07',35,0],['Золото','#fd0',70,0],['Лава','lava',110,0],['Космос','cosm',160,0],['Хамелеон','cham',230,0],['Радуга','rain',320,0],['Бог','god',500,0]];
-function ld(){try{var d=JSON.parse(localStorage.getItem('nr_save'));if(d){me=d.m||'';cn=d.c||0;bs=d.b||0;bT=d.t||0;cur=d.u||0;if(d.k)d.k.forEach((v,i)=>sk[i][3]=v)}}catch(e){}}
+<div id="s1" class="scr"><div class="box"><h2>НЕОНОВЫЙ ПРОРЫВ 3.0</h2><p>Введи свой ник для онлайн-рейтинга:</p><input id="nm" maxlength="12" placeholder="Твой ник"><div class="b" onclick="svN()">ПРОДОЛЖИТЬ</div></div></div>
+<div id="s2" class="scr"><div class="box"><h2>КАК ИГРАТЬ</h2>
+<div class="tcard"><div class="tico">👆</div><div><b>Управление:</b> води пальцем в любом месте экрана влево и вправо.</div></div>
+<div class="tcard"><div class="tico">🟥</div><div><b>Опасность:</b> уклоняйся от красных и оранжевых рикошетящих блоков.</div></div>
+<div class="tcard"><div class="tico">🪙</div><div><b>Золото:</b> даёт +3 к счёту и +1 монету для покупки скинов.</div></div>
+<div class="tcard"><div class="tico">🔮</div><div><b>Сферы:</b> 🔵 Щит, 🟣 Магнит монет, 🟢 Замедление времени.</div></div>
+<div class="b" onclick="go('s3')">ПОНЯТНО, В МЕНЮ</div></div></div>
+<div id="s3" class="scr"><div class="box"><h2>NEON RUSH 3.0</h2><p style="color:#fd0">👤 <span id="pN"></span> • 🪙 <span id="mC">0</span> • Рекорд: <span id="vB">0</span></p><div class="df on" id="d0" onclick="sd(0)">Нормальный</div><div class="df" id="d1" onclick="sd(1)">Быстрый</div><div class="df" id="d2" onclick="sd(2)">Хардкор</div><div class="b" onclick="st()">▶ ИГРАТЬ</div><div class="b2" onclick="go('s7')">🌍 Онлайн-лидеры</div><div class="b2" onclick="go('s6')">🎨 Магазин скинов (15)</div><div class="b2" onclick="go('s4')">⚙️ Настройки и музыка</div></div></div>
+<div id="s4" class="scr"><div class="box"><h2>НАСТРОЙКИ</h2><div class="b2" id="tM" onclick="cm()">🎵 Музыка: ВКЛ</div><div class="b2" id="tS" onclick="cs()">🔊 Эффекты: ВКЛ</div><div class="b2" onclick="go('s1')">✏️ Сменить ник</div><div class="b2" onclick="go('s2')">📖 Обучение</div><div class="b" onclick="go('s3')">Назад</div></div></div>
+<div id="s5" class="scr"><div class="box" style="border-color:#f05;box-shadow:0 0 25px rgba(255,0,85,.3)"><h2 style="color:#f05">КОНЕЦ ИГРЫ</h2><p>Счёт: <b><span id="vF">0</span></b> • Время: <b><span id="eT">0</span>с</b><br>Монеты: <b style="color:#fd0">🪙 <span id="eC">0</span></b> <span id="bns" style="color:#3f1"></span></p><div class="b" onclick="st()">↻ Ещё раз</div><div class="b2" onclick="go('s7')">🌍 Лидеры</div><div class="b2" onclick="go('s3')">В меню</div></div></div>
+<div id="s6" class="scr"><div class="box"><h2>СКИНЫ (15)</h2><p style="color:#fd0">Баланс: 🪙 <span id="sC">0</span></p><div class="skg" id="skB"></div><div class="b" onclick="go('s3')">Назад</div></div></div>
+<div id="s7" class="scr"><div class="box"><h2>ОНЛАЙН ЛИДЕРЫ</h2><div class="tabs"><div class="tb on" id="tb0" onclick="rL(0)">⏱️ Время</div><div class="tb" id="tb1" onclick="rL(1)">🪙 Монеты</div></div><div id="ldB">...</div><div class="b" onclick="go('s3')">Назад</div></div></div>
+<script>
+var snd=1,mus=1,df=0,bs=0,bT=0,rn=0,ac=0,cn=0,cur=0,hu=0,lt=0,me='',mt=0,nt=0,API='https://kvdb.io';
+var sk=[
+['Неон','#0ff',0,1],['Лайм','#3f1',10,0],['Плазма','#f07',25,0],
+['Изумруд','#0fa',45,0],['Рубин','#f24',70,0],['Золото','#fd0',100,0],
+['Лава','lava',140,0],['Лёд','ice',190,0],['Токсик','tox',250,0],
+['Космос','cosm',320,0],['Закат','sun',400,0],['Хамелеон','cham',500,0],
+['Радуга','rain',650,0],['Матрица','mat',850,0],['Бог Неона','god',1200,0]
+];
+function ld(){try{var d=JSON.parse(localStorage.getItem('nr_save'));if(d){me=d.m||'';cn=d.c||0;bs=d.b||0;bT=d.t||0;cur=d.u||0;if(d.k)d.k.forEach((v,i)=>{if(sk[i])sk[i][3]=v})}}catch(e){}}
 function sv(){try{localStorage.setItem('nr_save',JSON.stringify({m:me,c:cn,b:bs,t:bT,u:cur,k:sk.map(s=>s[3])}))}catch(e){}}
 ld();
-var cv=document.getElementById('c'),cx=cv.getContext('2d'),pl={x:150,y:500,w:34,h:34},en=[],it=[],sc=0,sp=3,fr=0,sh=0,tm=0;
-function bp(f1,f2,d){if(!snd)return;try{if(navigator.vibrate)navigator.vibrate(20);if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f1,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+d);g.gain.setValueAtTime(.25,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+var cv=document.getElementById('c'),cx=cv.getContext('2d'),pl={x:150,y:500,w:34,h:34},en=[],it=[],pt=[],tr=[],sc=0,sp=3,fr=0,sh=0,mg=0,sl=0,tm=0;
+function initA(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}
+function bp(f1,f2,d){if(!snd)return;try{if(navigator.vibrate)navigator.vibrate(15);initA();var o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f1,ac.currentTime);o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+d);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function startMus(){if(mt)return;mt=setInterval(()=>{if(!mus||!rn)return;try{initA();var notes=[110,110,130.8,146.8,110,110,164.8,146.8],f=notes[nt%8];nt++;var o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f,ac.currentTime);g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.22);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.23)}catch(e){}},250)}
 function svN(){var v=document.getElementById('nm').value.trim();me=v||'Игрок';sv();go(bs||cn?'s3':'s2')}
 function uC(){['vC','mC','sC','eC'].forEach(i=>document.getElementById(i).textContent=cn);document.getElementById('vB').textContent=bs;document.getElementById('pN').textContent=me}
-function sync(p){fetch(API).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{var a=Array.isArray(d)?d:[];if(p){var f=a.find(x=>x.n===me);if(f){f.t=Math.max(f.t,bT);f.c=Math.max(f.c,cn)}else a.push({n:me,t:bT,c:cn});fetch(API,{method:'POST',body:JSON.stringify(a)}).catch(()=>{})}var u=(a.some(x=>x.n===me)?a:a.concat({n:me,t:bT,c:cn})).sort((x,y)=>lt?y.c-x.c:y.t-x.t);document.getElementById('ldB').innerHTML=u.slice(0,6).map((x,i)=>'<div class="lr '+(x.n===me?'me':'')+'"><span>'+(i+1)+'. '+x.n+'</span><span>'+(lt?'🪙 '+x.c:'⏱️ '+x.t+'с')+'</span></div>').join('')})}
-function rS(){var bg={lava:'linear-gradient(45deg,red,#f80)',cosm:'linear-gradient(45deg,#208,#0ff,#d0f)',cham:'linear-gradient(45deg,#0ff,#3f1,#d0f)',rain:'linear-gradient(90deg,red,#ff0,#0f0,#0ff,#d0f)',god:'radial-gradient(#fff,#0ff,#f05)'};document.getElementById('skB').innerHTML=sk.map((s,i)=>'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')"><div class="dot" style="background:'+(bg[s[1]]||s[1])+'"></div>'+s[0]+'<br>'+(s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2])+'</div>').join('')}
+function sync(p){fetch(API).then(r=>r.ok?r.json():[]).catch(()=>[]).then(d=>{var a=Array.isArray(d)?d:[];if(p){var f=a.find(x=>x.n===me);if(f){f.t=Math.max(f.t,bT);f.c=Math.max(f.c,cn)}else a.push({n:me,t:bT,c:cn});fetch(API,{method:'POST',body:JSON.stringify(a)}).catch(()=>{})}var u=(a.some(x=>x.n===me)?a:a.concat({n:me,t:bT,c:cn})).sort((x,y)=>lt?y.c-x.c:y.t-x.t);document.getElementById('ldB').innerHTML=u.slice(0,7).map((x,i)=>'<div class="lr '+(x.n===me?'me':'')+'"><span>'+(i+1)+'. '+x.n+'</span><span>'+(lt?'🪙 '+x.c:'⏱️ '+x.t+'с')+'</span></div>').join('')})}
+function rS(){var bg={lava:'linear-gradient(45deg,red,#f80)',ice:'linear-gradient(45deg,#fff,#0cf)',tox:'linear-gradient(45deg,#3f1,#90f)',cosm:'linear-gradient(45deg,#208,#0ff,#d0f)',sun:'linear-gradient(45deg,#f05,#fd0)',cham:'linear-gradient(45deg,#0ff,#3f1,#d0f)',rain:'linear-gradient(90deg,red,#ff0,#0f0,#0ff,#d0f)',mat:'linear-gradient(180deg,#030,#0f0)',god:'radial-gradient(#fff,#0ff,#f05)'};document.getElementById('skB').innerHTML=sk.map((s,i)=>'<div class="sk '+(cur===i?'on':'')+'" onclick="by('+i+')"><div class="dot" style="background:'+(bg[s[1]]||s[1])+'"></div>'+s[0]+'<br>'+(s[3]?(cur===i?'✓':'Есть'):'🪙'+s[2])+'</div>').join('')}
 function rL(t){lt=t;document.getElementById('tb0').className=t?'tb':'tb on';document.getElementById('tb1').className=t?'tb on':'tb';document.getElementById('ldB').textContent='...';sync(0)}
 function by(i){var s=sk[i];if(s[3]){cur=i;sv();bp(850,500,.06)}else if(cn>=s[2]){cn-=s[2];s[3]=1;cur=i;sv();uC();bp(600,1200,.15)}else bp(200,120,.15);rS()}
 function go(i){rn=0;document.getElementById('ui').style.display='none';['s1','s2','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display=s===i?'flex':'none');uC();if(i==='s1')document.getElementById('nm').value=me;if(i==='s6')rS();if(i==='s7')rL(lt);bp(800,400,.06)}
 function sd(i){df=i;[0,1,2].forEach(n=>document.getElementById('d'+n).className=n===i?'df on':'df');bp(800,400,.06)}
-function cs(){snd=snd?0:1;document.getElementById('tS').textContent='Звук: '+(snd?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
-function st(){cv.width=innerWidth;cv.height=innerHeight;['s1','s2','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById('ui').style.display='flex';pl.x=cv.width/2-17;pl.y=cv.height-165;en=[];it=[];sc=0;fr=0;sh=0;tm=0;document.getElementById('sh').style.display='none';document.getElementById('vS').textContent=0;uC();rn=1;bp(800,400,.06);requestAnimationFrame(lp)}
+function cs(){snd=snd?0:1;document.getElementById('tS').textContent='🔊 Эффекты: '+(snd?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
+function cm(){mus=mus?0:1;document.getElementById('tM').textContent='🎵 Музыка: '+(mus?'ВКЛ':'ВЫКЛ');bp(800,400,.06)}
+function boom(x,y,c){for(var i=0;i<10;i++)pt.push({x:x,y:y,vx:(Math.random()-.5)*6,vy:(Math.random()-.5)*6,l:18,c:c})}
+function st(){initA();startMus();cv.width=innerWidth;cv.height=innerHeight;['s1','s2','s3','s4','s5','s6','s7'].forEach(s=>document.getElementById(s).style.display='none');document.getElementById('ui').style.display='flex';pl.x=cv.width/2-17;pl.y=cv.height-165;en=[];it=[];pt=[];tr=[];sc=0;fr=0;sh=0;mg=0;sl=0;tm=0;nt=0;document.getElementById('vS').textContent=0;uC();rn=1;bp(800,400,.06);requestAnimationFrame(lp)}
 function mv(x){if(rn)pl.x=Math.max(0,Math.min(cv.width-pl.w,x-pl.w/2))}
 cv.ontouchmove=cv.ontouchstart=e=>{if(e.touches[0])mv(e.touches[0].clientX)};cv.onmousemove=e=>mv(e.clientX);
-function lp(){
-if(!rn)return;cx.clearRect(0,0,cv.width,cv.height);fr++;hu=(hu+3)%360;tm=Math.floor(fr/60);document.getElementById('vT').textContent=tm;
-var b=[2.8,3.8,5][df],r=[45,34,25][df];
-if(fr%Math.max(14,r-Math.floor(sc/3))===0){var z=Math.random()*30+24;en.push({x:Math.random()*(cv.width-z),y:-z,w:z,h:z,v:Math.random()<.35?(Math.random()-.5)*3:0})}
-if(fr%130===0)it.push({x:Math.random()*(cv.width-24)+12,y:-20,t:Math.random()<.28&&!sh?'s':'c'});
-sp=b+sc*(.04+df*.02);var c=sk[cur][1];
-if(c==='cham')cx.fillStyle='hsl('+hu+',90%,55%)';
-else if(c==='god')cx.fillStyle=fr%8<4?'#fff':'#0ff';
-else if(c[0]!=='#'){var g=cx.createLinearGradient(pl.x,pl.y,pl.x+pl.w,pl.y+pl.h);g.addColorStop(0,c==='rain'?'hsl('+hu+',100%,55%)':(c==='lava'?'#ff0':'#208'));g.addColorStop(1,c==='rain'?'hsl('+((hu+180)%360)+',100%,55%)':(c==='lava'?'#f00':'#d0f'));cx.fillStyle=g}
-else cx.fillStyle=c;
-cx.fillRect(pl.x,pl.y,pl.w,pl.h);
-if(sh){cx.strokeStyle='#0ff';cx.lineWidth=3;cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10)}
-for(var k=it.length-1;k>=0;k--){var o=it[k];o.y+=sp*.85;cx.beginPath();cx.arc(o.x,o.y,11,0,6.28);cx.fillStyle=o.t==='s'?'#0ff':'#fd0';cx.fill();if(pl.x<o.x+11&&pl.x+pl.w>o.x-11&&pl.y<o.y+11&&pl.y+pl.h>o.y-11){if(o.t==='s'){sh=1;document.getElementById('sh').style.display='inline';bp(500,1100,.15)}else{sc+=3;cn++;sv();document.getElementById('vS').textContent=sc;uC();bp(800,1300,.12)}it.splice(k,1);continue}if(o.y>cv.height+20)it.splice(k,1)}
-for(var i=en.length-1;i>=0;i--){var e=en[i];e.y+=sp;e.x+=e.v;if(e.x<=0||e.x+e.w>=cv.width)e.v*=-1;cx.fillStyle=e.v?'#f50':'#f05';cx.fillRect(e.x,e.y,e.w,e.h);if(pl.x<e.x+e.w-4&&pl.x+pl.w-4>e.x&&pl.y<e.y+e.h-4&&pl.y+pl.h-4>e.y){if(sh){sh=0;document.getElementById('sh').style.display='none';en.splice(i,1);bp(300,150,.2);continue}rn=0;bp(160,40,.35);if(sc>bs)bs=sc;if(tm>bT)bT=tm;sv();uC();document.getElementById('vF').textContent=sc;document.getElementById('eT').textContent=tm;sync(1);go('s5');return}if(e.y>cv.height){en.splice(i,1);sc++;document.getElementById('vS').textContent=sc;bp(650,950,.06)}}
-requestAnimationFrame(lp)
+function getCol(c){
+if(c==='cham')return'hsl('+hu+',90%,55%)';
+if(c==='god')return fr%6<3?'#fff':'#0ff';
+if(c==='mat')return fr%10<5?'#0f0':'#080';
+if(c[0]==='#')return c;
+var g=cx.createLinearGradient(pl.x,pl.y,pl.x+pl.w,pl.y+pl.h);
+if(c==='rain'){g.addColorStop(0,'hsl('+hu+',100%,55%)');g.addColorStop(1,'hsl('+((hu+180)%360)+',100%,55%)')}
+else if(c==='lava'){g.addColorStop(0,'#ff0');g.addColorStop(1,'#f00')}
+else if(c==='ice'){g.addColorStop(0,'#fff');g.addColorStop(1,'#0cf')}
+else if(c==='tox'){g.addColorStop(0,'#3f1');g.addColorStop(1,'#90f')}
+else if(c==='sun'){g.addColorStop(0,'#f05');g.addColorStop(1,'#fd0')}
+else{g.addColorStop(0,'#208');g.addColorStop(.5,'#0ff');g.addColorStop(1,'#d0f')}
+return g;
 }
-go(me?'s3':'s1');
-</script>
-</body>
-</html>
-=0;document.getElementById('sh').style.display='none';en.splice(i,1);bp(300,150,.2);continue}rn=0;bp(160,40,.35);if(sc>bs)bs=sc;if(tm>bT)bT=tm;sv();uC();document.getElementById('vF').textContent=sc;document.getElementById('eT').textContent=tm;sync(1);go('s5');return}if(e.y>cv.height){en.splice(i,1);sc++;document.getElementById('vS').textContent=sc;bp(650,950,.06)}}
+function lp(){
+if(!rn)return;cx.fillStyle='rgba(10,10,20,.38)';cx.fillRect(0,0,cv.width,cv.height);
+fr++;hu=(hu+3)%360;tm=Math.floor(fr/60);document.getElementById('vT').textContent=tm;
+if(mg>0)mg--;if(sl>0)sl--;
+document.getElementById('bf').textContent=(sh?'🛡️':'')+(mg?'🧲':'')+(sl?'⏳':'');
+var b=[2.8,3.8,5][df],r=[44,33,24][df];
+if(fr%Math.max(14,r-Math.floor(sc/3))===0){var z=Math.random()*30+24;en.push({x:Math.random()*(cv.width-z),y:-z,w:z,h:z,v:Math.random()<.35?(Math.random()-.5)*3:0})}
+if(fr%115===0){var rnd=Math.random(),tp=rnd<.65?'c':(rnd<.8?'s':(rnd<.92?'m':'t'));it.push({x:Math.random()*(cv.width-24)+12,y:-20,t:tp})}
+sp=(b+sc*(.04+df*.02))*(sl?0.55:1);
+var col=getCol(sk[cur][1]);
+tr.push({x:pl.x,y:pl.y});if(tr.length>6)tr.shift();
+tr.forEach((t,idx)=>{cx.globalAlpha=idx/18;cx.fillStyle=col;cx.fillRect(t.x,t.y,pl.w,pl.h)});cx.globalAlpha=1;
+cx.fillStyle=col;cx.fillRect(pl.x,pl.y,pl.w,pl.h);
+if(sh){cx.strokeStyle='#0ff';cx.lineWidth=3;cx.strokeRect(pl.x-5,pl.y-5,pl.w+10,pl.h+10)}
+if(mg){cx.strokeStyle='#d0f';cx.lineWidth=2;cx.strokeRect(pl.x-9,pl.y-9,pl.w+18,pl.h+18)}
+for(var p=pt.length-1;p>=0;p--){var q=pt[p];q.x+=q.vx;q.y+=q.vy;q.l--;cx.fillStyle=q.c;cx.fillRect(q.x,q.y,4,4);if(q.l<=0)pt.splice(p,1)}
+for(var k=it.length-1;k>=0;k--){
+var o=it[k];
+if(mg&&o.t==='c'){o.x+=(pl.x+17-o.x)*.12;o.y+=(pl.y+17-o.y)*.12}else o.y+=sp*.85;
+cx.beginPath();cx.arc(o.x,o.y,11,0,6.28);
+cx.fillStyle=o.t==='c'?'#fd0':(o.t==='s'?'#0ff':(o.t==='m'?'#d0f':'#3f1'));cx.fill();
+if(pl.x<o.x+11&&pl.x+pl.w>o.x-11&&pl.y<o.y+11&&pl.y+pl.h>o.y-11){
+if(o.t==='s'){sh=1;boom(o.x,o.y,'#0ff');bp(500,1100,.15)}
+else if(o.t==='m'){mg=420;boom(o.x,o.y,'#d0f');bp(600,1200,.15)}
+else if(o.t==='t'){sl=300;boom(o.x,o.y,'#3f1');bp(900,400,.18)}
+else{sc+=3;cn++;sv();document.getElementById('vS').textContent=sc;uC();boom(o.x,o.y,'#fd0');bp(800,1300,.1)}
+it.splice(k,1);continue
+}
+if(o.y>cv.height+20)it.splice(k,1)
+}
+for(var i=en.length-1;i>=0;i--){
+var e=en[i];e.y+=sp;e.x+=e.v;if(e.x<=0||e.x+e.w>=cv.width)e.v*=-1;
+cx.fillStyle=e.v?'#f50':'#f05';cx.fillRect(e.x,e.y,e.w,e.h);
+if(pl.x<e.x+e.w-4&&pl.x+pl.w-4>e.x&&pl.y<e.y+e.h-4&&pl.y+pl.h-4>e.y){
+if(sh){sh=0;boom(e.x+e.w/2,e.y+e.h/2,'#0ff');en.splice(i,1);bp(300,150,.2);continue}
+rn=0;bp(160,40,.35);var bn=0;
+if(sc>bs){bs=sc;bn=10;cn+=10}if(tm>bT)bT=tm;
+sv();uC();document.getElementById('vF').textContent=sc;document.getElementById('eT').textContent=tm;
+document.getElementById('bns').textContent=bn?'(+10🪙 за рекорд!)':'';
+sync(1);go('s5');return
+}
+if(e.y>cv.height){en.splice(i,1);sc++;document.getElementById('vS').textContent=sc;bp(650,950,.06)}
+}
 requestAnimationFrame(lp)
 }
 go(me?'s3':'s1');
